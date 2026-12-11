@@ -1,0 +1,71 @@
+<h2 class="f-w-500 m-b-10" mat-dialog-title><strong>UPDATE IMPORT ITEM</strong></h2>
+
+<mat-dialog-content style="width: 700px !important">
+
+    <form [formGroup]="form" (ngSubmit)="updateImport()">  
+        <div class="row">
+          
+          <div class="col-sm-8">
+            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16" >Item Name</mat-label>
+              <mat-form-field class="w-100" appearance="outline">
+                <input type="text" matInput class="form-control" [matAutocomplete]="auto4" formControlName="itemCd"
+                  (input)="filterItems($event)" placeholder="Item Name" />
+                <mat-autocomplete #auto4="matAutocomplete" (optionSelected)="onOptionSelected($event)">
+                  <mat-option *ngFor="let unit of filteredItems" [value]="unit.itemCd">
+                    <b style="color: #720539;">{{ unit.itemNm }} </b>- {{ unit.itemCd }}
+                  </mat-option>
+                </mat-autocomplete>
+              </mat-form-field>
+          </div>
+
+
+          <div class="col-sm-4">
+            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16"
+              >Import Status</mat-label
+            >
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-select  formControlName="imptItemSttsCd" >
+                <mat-option value="">Select Import Status</mat-option>
+                <mat-option *ngFor="let status of statuses" [value]="status.cd">{{status.cdNm}}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="col-sm-6">
+            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16"
+              >Hs Code</mat-label
+            >
+            <mat-form-field appearance="outline" class="w-100">
+                <input matInput placeholder="Hs Code" formControlName="hsCd" readonly />
+              </mat-form-field> 
+          </div>
+          
+
+          
+      
+        
+          <div class="col-sm-12">
+            <mat-form-field appearance="outline" class="w-100">
+              <textarea
+                rows="2"
+                matInput
+                formControlName="remark" 
+                placeholder="Enter remark"
+              ></textarea>
+            </mat-form-field>
+          </div>
+          
+          
+         
+            
+    
+        </div>
+    
+        <div class="row justify-content-end">
+          <div class="col-sm-12">
+            <button type="submit" [disabled]="form.invalid"  mat-flat-button color="primary">Update Import Item</button>
+          </div>
+        </div>
+      </form>
+
+</mat-dialog-content>

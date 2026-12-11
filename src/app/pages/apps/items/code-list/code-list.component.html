@@ -1,0 +1,194 @@
+<mat-card class="cardWithShadow">
+    <mat-card-content class="p-24">
+      <div class="row justify-content-between m-b-8">
+        <div class="col-sm-4 col-lg-4">
+          <mat-card-title>Search</mat-card-title>
+          <mat-card-subtitle class="mat-body-1"
+            >search your code list</mat-card-subtitle
+          >
+        </div>
+        <div class="col-sm-4 col-lg-3">
+          <mat-form-field appearance="outline" class="w-100 hide-hint">
+            <input
+              matInput
+              (keyup)="applyFilter($event)"
+              placeholder="Ex. ium"
+              placeholder="Search here"
+              #input
+            />
+          </mat-form-field>
+        </div>
+      </div>
+  
+      <div class="table-responsive m-t-30">
+        <table mat-table
+       [dataSource]="dataSource" multiTemplateDataRows
+       class="mat-elevation-z8">
+      
+
+  <ng-container matColumnDef="cdCls">
+    <th
+      mat-header-cell
+      *matHeaderCellDef
+      class="f-w-600 mat-subtitle-1 f-s-14"
+    >
+    Code Class
+    </th>
+    <td mat-cell *matCellDef="let element" class="mat-body-1">
+      {{ element.cdCls }}
+    </td>
+  </ng-container>
+
+
+  <ng-container matColumnDef="cdClsNm">
+    <th
+      mat-header-cell
+      *matHeaderCellDef
+      class="f-w-600 mat-subtitle-1 f-s-14"
+    >
+    Class Name
+    </th>
+    <td mat-cell *matCellDef="let element" class="mat-body-1" style="white-space: normnal;">
+      {{ element.cdClsNm}}
+    </td>
+  </ng-container>
+
+
+  <ng-container matColumnDef="cdClsDesc">
+    <th
+      mat-header-cell
+      *matHeaderCellDef
+      class="f-w-600 mat-subtitle-1 f-s-14"
+    >
+    Code Description
+    </th>
+    <td mat-cell *matCellDef="let element" class="mat-body-1">
+      {{ element.cdClsDesc }}
+    </td>
+  </ng-container>
+
+
+  <ng-container matColumnDef="useYn">
+    <th
+      mat-header-cell
+      *matHeaderCellDef
+      class="f-w-600 mat-subtitle-1 f-s-14"
+    >
+    Used/UnUsed
+    </th>
+    <td mat-cell *matCellDef="let element" class="mat-body-1">
+      {{ element.useYn }}
+    </td>
+  </ng-container>
+
+
+ 
+  <ng-container matColumnDef="userDfnNm1">
+    <th
+      mat-header-cell
+      *matHeaderCellDef
+      class="f-w-600 mat-subtitle-1 f-s-14"
+    >
+    User Define Name 1
+    </th>
+    <td mat-cell *matCellDef="let element" class="mat-body-1">
+      {{ element.userDfnNm1 }}
+    </td>
+  </ng-container>
+
+
+  <ng-container matColumnDef="userDfnNm2">
+    <th
+      mat-header-cell
+      *matHeaderCellDef
+      class="f-w-600 mat-subtitle-1 f-s-14"
+    >
+    User Define Name 2
+    </th>
+    <td mat-cell *matCellDef="let element" class="mat-body-1">
+      {{ element.userDfnNm2 }}
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="userDfnNm3">
+    <th
+      mat-header-cell
+      *matHeaderCellDef
+      class="f-w-600 mat-subtitle-1 f-s-14"
+    >
+    User Define Name 3
+    </th>
+    <td mat-cell *matCellDef="let element" class="mat-body-1">
+      {{ element.userDfnNm3 }}
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="expand">
+    <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+    <td mat-cell *matCellDef="let element">
+      <button mat-icon-button aria-label="expand row" (click)="(expandedElement = expandedElement === element ? null : element); $event.stopPropagation()">
+        @if (expandedElement === element) {
+          <mat-icon>keyboard_arrow_up</mat-icon>
+        } @else {
+          <mat-icon>keyboard_arrow_down</mat-icon>
+        }
+      </button>
+    </td>
+  </ng-container>
+
+  <!-- Expanded Content Column - The detail row is made up of this one column that spans across all columns -->
+  <ng-container matColumnDef="expandedDetail">
+    <td mat-cell *matCellDef="let element" [attr.colspan]="columnsToDisplayWithExpand.length">
+      <div class="example-element-detail" [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
+        
+        <table class="table">
+            <thead>
+              <tr>
+                <th >Cd</th>
+                <th >Code Name</th>
+                <th>Code Description</th>
+                <th >Sort Order</th>
+                <th>User Define Code 1</th>
+                <th>User Define Code 2</th>
+                <th>User Define Code 3</th>
+                <th>UseYn</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of  element.dtlList">
+                <th>{{item.cd}}</th>
+                <td>{{item.cdNm}}</td>
+                <td>{{item.cdDesc}}</td>
+                <td>{{item.srtOrd}}</td>
+                <td>{{item.userDfnCd1}}</td>
+                <td>{{item.userDfnCd2}}</td>
+                <td>{{item.userDfnCd3}}</td>
+                <td>{{item.useYn}}</td>
+              </tr>
+              
+            </tbody>
+          </table>
+      </div>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="columnsToDisplayWithExpand"></tr>
+  <tr mat-row *matRowDef="let element; columns: columnsToDisplayWithExpand;"
+      class="example-element-row"
+      [class.example-expanded-row]="expandedElement === element"
+      (click)="expandedElement = expandedElement === element ? null : element">
+  </tr>
+  <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+</table>
+<mat-paginator
+[pageSizeOptions]="[25,50, 100]"
+showFirstLastButtons
+></mat-paginator>
+      
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <ngx-loading [show]="loading" [config]="{ backdropBorderRadius: '3px',fullScreenBackdrop:true,primaryColour:'#720539'}"></ngx-loading>
+
+  

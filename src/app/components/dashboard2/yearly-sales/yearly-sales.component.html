@@ -1,0 +1,35 @@
+<mat-card class="cardWithShadow">
+  <mat-card-header>
+    <mat-card-title>Monthly Sales Report</mat-card-title>
+  </mat-card-header>
+  <mat-card-content class="p-b-30">
+    <apx-chart
+      [series]="yearlysaleChart.series"
+      [plotOptions]="yearlysaleChart.plotOptions"
+      [dataLabels]="yearlysaleChart.dataLabels"
+      [chart]="yearlysaleChart.chart"
+      [legend]="yearlysaleChart.legend"
+      [colors]="yearlysaleChart.colors"
+      [tooltip]="yearlysaleChart.tooltip"
+      [xaxis]="yearlysaleChart.xaxis"
+      [yaxis]="yearlysaleChart.yaxis"
+      [grid]="yearlysaleChart.grid"
+    ></apx-chart>
+
+    <div class="d-flex align-items-center justify-content-between m-t-24">
+      <div class="d-flex align-items-center">
+        <span
+          class="text-primary bg-light-primary rounded icon-40 d-flex align-items-center justify-content-center"
+        >
+          <i-tabler name="chart-dots-2" class="icon-20 d-flex"></i-tabler>
+        </span>
+
+        <div class="m-l-12">
+          <span class="mat-subtitle-2">Sales</span>
+          <h5 class="mat-body-2 f-w-600 m-t-4"> Ksh {{total }}</h5>
+        </div>
+      </div>
+      
+    </div>
+  </mat-card-content>
+</mat-card>

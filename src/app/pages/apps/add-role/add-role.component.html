@@ -1,0 +1,131 @@
+<div class="row">
+    <div class="col-12">
+      <mat-card class="cardWithShadow">
+        <mat-card-content>
+    
+
+          <form [formGroup]="roleForm" (ngSubmit)="addRole()">  
+            <div class="row">
+             
+              <div class="col-sm-3">
+                <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16"
+                  >Branch</mat-label
+                >
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-select  formControlName="bhfId"  (selectionChange)="onSelectionChange($event)">
+                    <mat-option value="">Select Branch</mat-option>
+                    <mat-option *ngFor="let branch of branchs" [value]="branch.bhfId">{{branch.bhfNm}}</mat-option>
+
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <div class="col-sm-3">
+                <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16"
+                  >Tin</mat-label
+                >
+                <mat-form-field appearance="outline" class="w-100">
+                    <input matInput placeholder="TIN" formControlName="tin" readonly />
+                  </mat-form-field> 
+              </div>
+              <div class="col-sm-3">
+                <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16"
+                  >Username</mat-label
+                >
+                <mat-form-field appearance="outline" class="w-100">
+                    <input matInput placeholder="Enter Username" formControlName="userNm" />
+                  </mat-form-field> 
+              </div>
+
+              <div class="col-sm-3">
+                <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16"
+                  >Email</mat-label
+                >
+                <mat-form-field appearance="outline" class="w-100">
+                    <input matInput placeholder="Enter Email" formControlName="email" />
+                  </mat-form-field> 
+              </div>
+
+              <div class="col-sm-3">
+                <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16"
+                  >Password</mat-label
+                >
+                <mat-form-field appearance="outline" class="w-100">
+                    <input matInput placeholder="Enter Password" type="password" formControlName="pwd" />
+                  </mat-form-field> 
+              </div>
+             
+              <div class="col-sm-4">
+                <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16"
+                  >Contact</mat-label
+                >
+                <mat-form-field appearance="outline" class="w-100">
+                    <input matInput placeholder=" Enter Contact" type="text" formControlName="cnct" />
+                  </mat-form-field> 
+              </div>
+             
+              
+              <div class="col-sm-3">
+                <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16"
+                  >Authority Code</mat-label
+                >
+                <mat-form-field appearance="outline" class="w-100">
+                    <input matInput placeholder="Authority Code" type="password" formControlName="authCd" />
+                  </mat-form-field> 
+              </div>
+
+              <div class="col-sm-2">
+                <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16"
+                  >UseYn</mat-label
+                >
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-select  formControlName="useYn" >
+                    <mat-option value="">Select Option</mat-option>
+                    <mat-option *ngFor="let item of [{'name':'Used','value':'Y'},{'name':'UnUsed','value':'N'}]" [value]="item.value">{{item.name}}</mat-option>
+
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+            </div>
+        
+           
+            <div class="row">
+              <div class="col-sm-6">
+                <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16"
+                  >Address
+                </mat-label>
+                <mat-form-field appearance="outline" class="w-100">
+                  <textarea
+                    rows="2"
+                    matInput
+                    formControlName="adrs" 
+                    placeholder="Enter Description"
+                  ></textarea>
+                </mat-form-field>
+              </div>
+              <div class="col-sm-6">
+                <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16"
+                >Remark
+              </mat-label>
+              <mat-form-field appearance="outline" class="w-100">
+                <textarea
+                  rows="2"
+                  matInput
+                  formControlName="remark" 
+                  placeholder="Enter Description"
+                ></textarea>
+              </mat-form-field>
+              </div>
+              
+            </div>
+            <div class="row justify-content-end">
+              <div class="col-sm-12">
+                <button type="submit"  mat-flat-button color="primary">Add Branch User</button>
+              </div>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+  <ngx-loading [show]="loading" [config]="{ backdropBorderRadius: '3px',fullScreenBackdrop:false,primaryColour:'#720539'}"></ngx-loading>

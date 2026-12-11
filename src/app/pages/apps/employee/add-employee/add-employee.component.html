@@ -1,0 +1,527 @@
+<mat-card class="cardWithShadow theme-card">
+    <mat-card-header>
+        <mat-card-title class="m-b-0">Employee Details</mat-card-title>
+    </mat-card-header>
+    <mat-card-content class="b-t-1">
+        <mat-stepper #stepper  linear="true" >
+            <mat-step [stepControl]="personalInformationForm">
+                <form class="m-t-24" [formGroup]="personalInformationForm">
+                    <ng-template matStepLabel>Personal Details</ng-template>
+                    <div class="row">
+                        <div class="col-sm-3">
+
+                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">First Name
+                            </mat-label>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <input matInput formControlName="first_name" placeholder="Enter First Name" required />
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-sm-3">
+
+                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Last Name
+                            </mat-label>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <input matInput placeholder="Last Name" formControlName="last_name" required />
+                            </mat-form-field>
+                        </div>
+                        <div class="col-sm-3">
+
+                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Middle Name
+                            </mat-label>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <input matInput placeholder="Middle Name" formControlName="middle_name" required />
+                            </mat-form-field>
+                        </div>
+                        <div class="col-sm-3">
+                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16" >Date of Birth</mat-label>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <input matInput [matDatepicker]="picker"  [max]="minDate"  formControlName="dob"/>
+                                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                                <mat-datepicker  #picker ></mat-datepicker> 
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="col-sm-3">
+
+                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Email
+                            </mat-label>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <input matInput placeholder="Enter Email" formControlName="email" required />
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="col-sm-3">
+
+                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Phone Number
+                            </mat-label>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <input matInput placeholder="Enter Phone" formControlName="phone" required />
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="col-sm-3">
+
+                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">National ID/Passport No
+                            </mat-label>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <input matInput placeholder="Enter ID/Passport" formControlName="national_id"
+                                    required />
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-sm-3">
+
+                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Education
+                            </mat-label>
+
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-select formControlName="education" value="">
+                                    <mat-option value="">Select education</mat-option>
+                                    <mat-option value="Certficate">Certficate</mat-option>
+                                    <mat-option value="CPA">CPA</mat-option>
+                                    <mat-option value="Diploma">Diploma</mat-option>
+                                    <mat-option value="Degree">Degree</mat-option>
+                                    <mat-option value="Masters">Masters</mat-option>
+                                    <mat-option value="Degree">Doctorate</mat-option>
+                                    <mat-option value="Professor">Professor</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-sm-3">
+
+                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Nationality
+                            </mat-label>
+                        
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-select formControlName="nationality" value="">
+                                    <mat-option value="">Select Nationality</mat-option>
+                                    <mat-option value="Kenyan">Kenyan</mat-option>
+                                    <mat-option value="Ugandan">Ugandan</mat-option>
+                                    <mat-option value="Somali">Somali</mat-option>
+                                    <mat-option value="Tanzanian">Tanzanian</mat-option>
+
+                                  
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-sm-3">
+
+                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Country
+                            </mat-label>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-select formControlName="country" >
+                                    <mat-option value="">Select Country</mat-option>
+                                    <mat-option value="Kenya">Kenya</mat-option>
+                                    <mat-option value="Uganda">Uganda</mat-option>
+                                    <mat-option value="Somalia">Somalia</mat-option>
+                                    <mat-option value="Tanzania">Tanzania</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="col-sm-3">
+
+
+                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Gender
+                            </mat-label>
+
+
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-select  formControlName="gender">
+                                    <mat-option value="">Select Gender</mat-option>
+                                    <mat-option value="Male">Male</mat-option>
+                                    <mat-option value="Female">Female</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-sm-3">
+
+                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Marital Status
+                            </mat-label>
+
+
+
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-select formControlName="marital_status" >
+                                    <mat-option value="">Select Marital Status</mat-option>
+                                    <mat-option value="Single">SINGLE</mat-option>
+                                    <mat-option value="Married">MARRIED</mat-option>
+                                    <mat-option value="Seperated">SEPERATED</mat-option>
+                                    <mat-option value="Windowed">WINDOWED</mat-option>
+                                    <mat-option value="Unknown">UNKNOWN</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                        <div class="col-sm-4">
+
+                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Personal Email
+                            </mat-label>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <input matInput placeholder="Personal Email" formControlName="personal_email"
+                                    required />
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-sm-12">
+
+                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Address
+                            </mat-label>
+                            <mat-form-field appearance="outline" class="w-100">
+                                <textarea name="" id="" rows="3" matInput placeholder="Address"
+                                    formControlName="address" required></textarea>
+                            </mat-form-field>
+                        </div>
+
+                    </div>
+                    <div class="text-right">
+                        <button mat-flat-button color="primary" matStepperNext>Next</button>
+                    </div>
+                </form>
+            </mat-step>
+            <mat-step [stepControl]="employmentFormationForm">
+                <form class="m-t-24" [formGroup]="employmentFormationForm">
+                    <ng-template matStepLabel>Employee Details</ng-template>
+                    <div class="row">
+                        <div class="col-sm-8">
+                            <div class="row">
+                                <div class="col-sm-12">
+
+                                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Employment Type
+                                    </mat-label>
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <mat-select formControlName="employement_type" >
+                                            <mat-option value="">Select Employment Type</mat-option>
+                                            <mat-option *ngFor="let type  of employement_types" [value]="type.id">{{type.name}}</mat-option>
+
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-sm-12">
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Select Job Title
+                                            </mat-label>
+                                            <mat-form-field appearance="outline" class="w-100">
+                                                <mat-select formControlName="role" >
+                                                    <mat-option value="">Select Title</mat-option>
+                                                    <mat-option *ngFor="let role  of roles" [value]="role.id">{{role.name}}</mat-option>
+        
+                                                </mat-select>
+                                            </mat-form-field>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Employee No
+                                            </mat-label>
+                                            <mat-form-field appearance="outline" class="w-100">
+                                                <input matInput placeholder="Employee No" formControlName="employee_no" required />
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Branch
+                                            </mat-label>
+                                            <mat-form-field appearance="outline" class="w-100">
+                                                <mat-select formControlName="branch" >
+                                                    <mat-option value="">Select Branch</mat-option>
+                                                    <mat-option [value]="branch.id" *ngFor="let branch of branchs">{{branch.name}}</mat-option>
+                                                </mat-select>
+                                            </mat-form-field>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Department
+                                            </mat-label>
+                                            <mat-form-field appearance="outline" class="w-100">
+                                                <mat-select formControlName="department" >
+                                                    <mat-option value="">Select department</mat-option>
+                                                    <mat-option [value]="department.id" *ngFor="let department of departments">{{department?.name}}</mat-option>
+                                                </mat-select>
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Date of Employment</mat-label>
+                            <mat-form-field appearance="outline" class="w-100" >
+                                <input matInput [matDatepicker]="picker1" [max]="maxDate" formControlName="date_of_employment"  />
+                                <mat-datepicker-toggle matIconSuffix [for]="picker1"></mat-datepicker-toggle>
+                                <mat-datepicker #picker1></mat-datepicker>
+                            </mat-form-field>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Off Days
+                                            </mat-label>
+                                            <mat-form-field appearance="outline"  class="w-100">
+                                                <mat-select formControlName="off_days"  multiple>
+                                                  <mat-option *ngFor="let day of days" [value]="day">{{day}}</mat-option>
+                                                </mat-select>
+                                              </mat-form-field>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <button mat-flat-button color="warn" matStepperPrevious>
+                            Back
+                        </button>
+                        <button mat-flat-button color="primary" matStepperNext>Next</button>
+                    </div>
+                </form>
+            </mat-step>
+
+
+            <mat-step [stepControl]="salaryForm">
+                <form class="m-t-24" [formGroup]="salaryForm">
+                    <ng-template matStepLabel>Salary Details</ng-template>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="row">
+                                <div class="col-sm-5">
+
+                                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Currency
+                                    </mat-label>
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <mat-select formControlName="currency" value="">
+                                            <mat-option value="">Select Currency</mat-option>
+                                            <mat-option value="KES">KES</mat-option>
+                                            <mat-option value="USD">USD</mat-option>
+
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                                <div class="col-sm-7">
+                                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Salary Amount
+                                    </mat-label>
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <input matInput placeholder="Salary Amount"  type="number" formControlName="amount" required />
+                                    </mat-form-field>
+                                </div>
+                                
+
+                                <div class="col-sm-12">
+                                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Salary Reference
+                                    </mat-label>
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <mat-select formControlName="reference" value="Basic">
+                                            <mat-option value="Basic">Basic</mat-option>
+                                            <mat-option value="Gross">Gross Salary</mat-option>
+                                            <mat-option value="Consolidated">Consolidated</mat-option>
+
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-sm-12">
+                                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Voluntary Provident
+                                    </mat-label>
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <input matInput placeholder="Voluntary Provident" formControlName="voluntary_provident" required />
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-sm-12">
+                                   
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">INSURANCE RELIEF
+                                            </mat-label>
+                                            <mat-form-field appearance="outline" class="w-100">
+                                                <input matInput placeholder="Enter Insurance Relief" formControlName="insurance_relief" required />
+                                            </mat-form-field>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">KRA PIN
+                                            </mat-label>
+                                            <mat-form-field appearance="outline" class="w-100">
+                                                <input matInput placeholder="Enter KRA PIN" formControlName="kra_pin" required />
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">NHIF NUMBER
+                                            </mat-label>
+                                            <mat-form-field appearance="outline" class="w-100">
+                                                <input matInput placeholder="Enter Nhif Number" formControlName="nhif" required />
+                                            </mat-form-field>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">NSSF NUMBER
+                                            </mat-label>
+                                            <mat-form-field appearance="outline" class="w-100">
+                                                <input matInput placeholder="Enter Nssf Number" formControlName="nssf" required />
+                                            </mat-form-field>
+                                        </div>
+                                    </div>
+                                  
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <button mat-flat-button color="warn" matStepperPrevious>
+                            Back
+                        </button>
+                        <button mat-flat-button color="primary" matStepperNext>Next</button>
+                    </div>
+                </form>
+            </mat-step>
+
+
+
+            <mat-step [stepControl]="paymentForm">
+                <form class="m-t-24" [formGroup]="paymentForm">
+                    <ng-template matStepLabel>Payment Details</ng-template>
+                    <div class="row">
+                        <div class="col-sm-8">
+                            <div class="row">
+                               
+                                <div class="col-sm-6">
+                                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Payment Method
+                                    </mat-label>
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <mat-select formControlName="method">
+                                            <mat-option value="Bank">Bank</mat-option>
+                                            <mat-option value="Cheque">Cheque</mat-option>
+                                            <mat-option value="Cash">Cash</mat-option>
+                                            <mat-option value="Mobile Money">Mobile Money</mat-option>
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Bank Name
+                                    </mat-label>
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <input matInput placeholder="Enter Bank Name" formControlName="bank_name" required />
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Branch Name
+                                    </mat-label>
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <input matInput placeholder="Enter Branch Name" formControlName="branch_name" required />
+                                    </mat-form-field>
+                                </div>
+
+
+                                <div class="col-sm-6">
+                                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Account Name
+                                    </mat-label>
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <input matInput placeholder="Account Name" formControlName="account_name" required />
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Account No
+                                    </mat-label>
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <input matInput placeholder="Account No" formControlName="account_no" required />
+                                    </mat-form-field>
+                                </div>
+
+                             
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <button mat-flat-button color="warn" matStepperPrevious>
+                            Back
+                        </button>
+                        <button mat-flat-button color="primary" matStepperNext>Next</button>
+                    </div>
+                </form>
+            </mat-step>
+
+
+            <mat-step [stepControl]="nextOfKinForm">
+                <form class="m-t-24" [formGroup]="nextOfKinForm">
+                    <ng-template matStepLabel>Next of Kin Details</ng-template>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">First Name
+                                    </mat-label>
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <input matInput placeholder="Enter First Name" formControlName="first_name" required />
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Last Name
+                                    </mat-label>
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <input matInput placeholder="Enter Last Name" formControlName="last_name" required />
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-sm-12">
+                                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Phone
+                                    </mat-label>
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <input matInput placeholder="Phone" formControlName="phone" required />
+                                    </mat-form-field>
+                                </div>
+
+                                <div class="col-sm-12">
+                                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Relationship
+                                    </mat-label>
+                                    <mat-form-field appearance="outline" class="w-100">
+                                        <mat-select formControlName="relationship" value="">
+                                            <mat-option value="">Select Relationship</mat-option>
+                                            <mat-option value="Spouse">Spouse</mat-option>
+                                            <mat-option value="Guardian">Guardian</mat-option>
+                                            <mat-option value="Sibling">Sibling</mat-option>
+                                            <mat-option value="Child">Child</mat-option>
+                                            <mat-option value="Relative">Relative</mat-option>
+                                            <mat-option value="Fiancé">Fiancé</mat-option>
+
+                                            
+                                        </mat-select>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <button mat-flat-button color="warn" matStepperPrevious>
+                            Back
+                        </button>
+                        <button mat-flat-button color="primary" matStepperNext>Next</button>
+                    </div>
+                </form>
+            </mat-step>
+
+
+            <mat-step>
+                <ng-template matStepLabel>Finish</ng-template>
+                <h4 class="mat-headline-6 m-t-24">Terms and condition</h4>
+                <p class="m-t-8 f-s-14"></p>
+                <mat-checkbox checked color="primary"> Does the employee agree with terms of company?</mat-checkbox>
+                <div class="d-flex justify-content-between m-t-16">
+                    <button mat-flat-button color="warn" matStepperPrevious>Back</button>
+                    <button mat-flat-button color="primary" (click)="addEmployee()">Create Employee</button>
+                </div>
+            </mat-step>
+        </mat-stepper>
+    </mat-card-content>
+</mat-card>

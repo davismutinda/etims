@@ -1,0 +1,78 @@
+<mat-card class="cardWithShadow theme-card">
+    <mat-card-header>
+      <mat-card-title class="m-b-0">Company Details</mat-card-title>
+    </mat-card-header>
+    <mat-card-content class="b-t-1">
+        <div class="row">
+            <div class="col-sm-8">
+                <form [formGroup]="companyForm">
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Company Name</mat-label>
+                            <mat-form-field appearance="outline" class="w-100">
+                              <input matInput formControlName="name" placeholder="Enter Company Name" required />
+                            </mat-form-field>
+                          </div>
+            
+                      <div class="col-sm-4">
+                        <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">KRA PIN</mat-label>
+                        <mat-form-field appearance="outline" class="w-100">
+                          <input matInput formControlName="tin" placeholder="Enter KRA PIN" required />
+                        </mat-form-field>
+                      </div>
+              
+              
+                      <div class="col-sm-4">
+                        <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Invoice Header Bg Color</mat-label>
+                        <mat-form-field appearance="outline" class="w-100">
+                          <input matInput formControlName="bg_color" placeholder="Invoice Header Bg Color" required />
+                        </mat-form-field>
+                      </div>
+              
+                     
+              
+                      <div class="col-sm-6">
+                        <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Header Color</mat-label>
+                        <mat-form-field appearance="outline" class="w-100">
+                          <input matInput formControlName="color" placeholder="Header Color" />
+                        </mat-form-field>
+                      </div>
+              
+                      <div class="col-sm-6">
+                        <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Contact Number</mat-label>
+                        <mat-form-field appearance="outline" class="w-100">
+                          <input matInput formControlName="contact_number" placeholder="Enter Contact Number" />
+                        </mat-form-field>
+                      </div>
+              
+                      <div class="col-sm-6">
+                        <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Website</mat-label>
+                        <mat-form-field appearance="outline" class="w-100">
+                          <input matInput formControlName="website_link" placeholder="Enter Website URL" />
+                        </mat-form-field>
+                      </div>
+              
+            
+                      <div class="col-sm-12">
+                        <img [src]="logo_url" alt="">
+                      </div>
+                      <div class="col-sm-12">
+                        <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Company Logo</mat-label>
+                        <input type="file" (change)="onFileSelected($event)">
+                        <br />
+                        <img *ngIf="imageUrl" [src]="imageUrl" class="preview" />
+                      </div>
+                    </div>
+                  </form>
+            </div>
+        </div>
+      
+  
+      <div class="d-flex justify-content-between m-t-16">
+        <button [disabled]="companyForm.invalid" mat-flat-button color="primary" (click)="submit()">
+          Update Company
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+  

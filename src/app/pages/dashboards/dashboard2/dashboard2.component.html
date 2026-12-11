@@ -1,0 +1,132 @@
+
+<div class="row">
+
+  @for(topcard of topcards; track topcard.color) {
+ 
+
+  <div class="col-sm-6 col-lg-3">
+    <mat-card class="cardWithShadow bg-light-{{ topcard.color }}" [routerLink]="topcard.link"  [queryParams]="topcard.params">
+      <mat-card-content class="p-29">
+        <div class="d-flex align-items-center">
+          <div class="d-flex align-items-center">
+            <img
+            [src]="topcard.img"
+              width="40"
+              alt="user"
+         
+            />
+            <div class="m-l-8">
+              <h6 class="m-0 f-w-500 f-s-16"> {{ topcard.subtitle }}</h6>
+              <span class="d-flex align-items-center f-s-14"
+                >{{ topcard.title }}</span
+              >
+            </div>
+          </div>
+         
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  }
+</div>
+<div class="row">
+  
+
+  <div class="col-lg-6">
+    <mat-card class="cardWithShadow">
+      <mat-card-header>
+        <mat-card-title>Monthly Sales Report</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="p-b-30">
+        <apx-chart
+          [series]="yearlysaleChart.series"
+          [plotOptions]="yearlysaleChart.plotOptions"
+          [dataLabels]="yearlysaleChart.dataLabels"
+          [chart]="yearlysaleChart.chart"
+          [legend]="yearlysaleChart.legend"
+          [colors]="yearlysaleChart.colors"
+          [tooltip]="yearlysaleChart.tooltip"
+          [xaxis]="yearlysaleChart.xaxis"
+          [yaxis]="yearlysaleChart.yaxis"
+          [grid]="yearlysaleChart.grid"
+        ></apx-chart>
+  
+      </mat-card-content>
+    </mat-card>
+    
+  </div>
+
+  <div class="col-lg-6">
+    <mat-card class="cardWithShadow">
+      <mat-card-header>
+        <mat-card-title>Monthly Tax Report</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="p-b-30">
+        <apx-chart
+          [series]="taxChart.series"
+          [plotOptions]="taxChart.plotOptions"
+          [dataLabels]="taxChart.dataLabels"
+          [chart]="taxChart.chart"
+          [legend]="taxChart.legend"
+          [colors]="taxChart.colors"
+          [tooltip]="taxChart.tooltip"
+          [xaxis]="taxChart.xaxis"
+          [yaxis]="taxChart.yaxis"
+          [grid]="taxChart.grid"
+        ></apx-chart>
+  
+      </mat-card-content>
+    </mat-card>
+    
+  </div>
+<!--   
+  <div class="col-lg-6">
+    <mat-card class="cardWithShadow">
+      <mat-card-header>
+        <mat-card-title>Sales Overview</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="p-y-12">
+      
+        <div *ngIf="chartOptions">
+          <apx-chart
+            [series]="chartOptions.series"
+            [chart]="chartOptions.chart"
+            [title]="chartOptions.title"
+            [xaxis]="chartOptions.xaxis"
+            [fill]="chartOptions.fill"
+            [dataLabels]="chartOptions.dataLabels">
+          </apx-chart>
+        </div>
+    
+      </mat-card-content>
+    </mat-card>
+    
+  </div>
+  -->
+  
+  <div class="col-lg-12">
+    <mat-card class="cardWithShadow">
+      <mat-card-header>
+        <mat-card-title>Sales Count Overview</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="p-y-12">
+      
+        <div *ngIf="chartOptions">
+          <apx-chart
+            [series]="salesOptions.series"
+            [chart]="salesOptions.chart"
+            [title]="salesOptions.title"
+            [xaxis]="salesOptions.xaxis"
+            [fill]="salesOptions.fill"
+            [dataLabels]="salesOptions.dataLabels">
+          </apx-chart>
+        </div>
+    
+      </mat-card-content>
+    </mat-card>
+    
+  </div>
+
+
+</div>

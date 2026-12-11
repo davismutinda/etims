@@ -1,0 +1,263 @@
+<div class="row">
+    <div class="col-lg-12">
+        <mat-card class="cardWithShadow theme-card">
+          <mat-card-header>
+            <mat-card-title class="m-b-0">Add Inventory Item</mat-card-title>
+          </mat-card-header>
+          <mat-card-content class="b-t-1">
+            <form [formGroup]="itemForm" (ngSubmit)="addItem()">  
+            
+              <div class="row">
+                <div class="col-sm-3">
+                  <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16"
+                    >Branch</mat-label
+                  >
+                  <mat-form-field appearance="outline" class="w-100">
+                    <mat-select  formControlName="bhfId" >
+                      <mat-option value="">Select Branch</mat-option>
+                      <mat-option *ngFor="let branch of branchs" [value]="branch?.bhfId">{{branch.bhfNm}}</mat-option>
+
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+                <div class="col-sm-3">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Item Code</mat-label>
+                    <mat-form-field appearance="outline" class="w-100">
+                      <input matInput placeholder="Enter Item Code" readonly formControlName="itemCd" />
+                    </mat-form-field>
+                  </div>
+                  
+                  <div class="col-sm-3">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Item Class Code</mat-label>
+                  
+
+                    <mat-form-field class="w-100" appearance="outline">
+                        <input
+                          matInput
+                          placeholder="Enter Item Class Code" formControlName="itemClsCd"
+                          [matAutocomplete]="auto4"
+                          (input)="filterClassfication($event)"
+                        />
+                        <mat-autocomplete #auto4="matAutocomplete">
+                          <mat-option *ngFor="let unit of filteredClassfication" [value]="unit.itemClsCd">
+                            <b style="color: #720539;">{{ unit.itemClsCd }} </b>- {{ unit.itemClsNm }}
+                          </mat-option>
+                        </mat-autocomplete>
+                      </mat-form-field>
+                  </div>
+                  
+                  <div class="col-sm-3">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Item Type Code</mat-label>
+                   
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-select  formControlName="itemTyCd" >
+                          <mat-option value="">Select Item Type</mat-option>
+                          <mat-option *ngFor="let item of item_types" [value]="item.cd">{{item.cdNm}}</mat-option>
+      
+                        </mat-select>
+                      </mat-form-field>
+                  </div>
+                  
+                  <div class="col-sm-3">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Item Name</mat-label>
+                    <mat-form-field appearance="outline" class="w-100">
+                      <input matInput placeholder="Enter Item Name" formControlName="itemNm" />
+                    </mat-form-field>
+                  </div>
+                  
+                  <div class="col-sm-3">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Item Standard Name</mat-label>
+                    <mat-form-field appearance="outline" class="w-100">
+                      <input matInput placeholder="Enter Item Standard Name" formControlName="itemStdNm" />
+                    </mat-form-field>
+                  </div>
+                  
+                  <div class="col-sm-3">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Organization National Code</mat-label>
+                    
+                    <mat-form-field class="w-100" appearance="outline">
+                        <input
+                          matInput
+                          placeholder="Organization National Code"
+                          formControlName="orgnNatCd"
+                          [matAutocomplete]="auto6"
+                          (input)="filterCountry($event)"
+                        />
+                        <mat-autocomplete #auto6="matAutocomplete">
+                          <mat-option *ngFor="let unit of  filteredCountries" [value]="unit.cd">
+                            {{ unit.cd }} - {{ unit.cdNm }}
+                          </mat-option>
+                        </mat-autocomplete>
+                      </mat-form-field>
+                  </div>
+                  
+                  <div class="col-sm-3">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Package Unit Code</mat-label>
+
+                    <mat-form-field class="w-100" appearance="outline">
+                        <input
+                          matInput
+                          placeholder="Enter Package Unit Code"
+                          formControlName="pkgUnitCd"
+                          [matAutocomplete]="auto"
+                          (input)="filterPackageUnits($event)"
+                        />
+                        <mat-autocomplete #auto="matAutocomplete">
+                          <mat-option *ngFor="let unit of  filteredPackageUnits" [value]="unit.cd">
+                            {{ unit.cd }} - {{ unit.cdNm }}
+                          </mat-option>
+                        </mat-autocomplete>
+                      </mat-form-field>
+                    
+                  </div>
+                  
+                  <div class="col-sm-2">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Quantity Unit Code</mat-label>
+                    
+
+                    <mat-form-field class="w-100" appearance="outline">
+                        <input
+                          matInput
+                          placeholder="Enter Quantity Unit Code"
+                          formControlName="qtyUnitCd"
+                          [matAutocomplete]="auto5"
+                          (input)="filterQauantityUnits($event)"
+                        />
+                        <mat-autocomplete #auto5="matAutocomplete">
+                          <mat-option *ngFor="let unit of  filteredQuantityUnits" [value]="unit.cd">
+                            {{ unit.cd }} - {{ unit.cdNm }}
+                          </mat-option>
+                        </mat-autocomplete>
+                      </mat-form-field>
+
+                  </div>
+                  
+                  <div class="col-sm-2">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Tax Type Code</mat-label>
+                  
+                    <mat-form-field appearance="outline" class="w-100">
+                        <mat-select  formControlName="taxTyCd" >
+                          <mat-option value="">Select Tax Type</mat-option>
+                          <mat-option *ngFor="let item of taxes" [value]="item.cd"><b>{{item.cd}}</b> ({{item.cdNm}})</mat-option>
+      
+                        </mat-select>
+                      </mat-form-field>
+                  </div>
+                  
+                  <div class="col-sm-2">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Batch Number</mat-label>
+                    <mat-form-field appearance="outline" class="w-100">
+                      <input matInput placeholder="Enter Batch Number" formControlName="btchNo" />
+                    </mat-form-field>
+                  </div>
+                  
+                  <div class="col-sm-2">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">BCD</mat-label>
+                    <mat-form-field appearance="outline" class="w-100">
+                      <input matInput placeholder="Enter BCD" formControlName="bcd" />
+                    </mat-form-field>
+                  </div>
+                  
+                  <div class="col-sm-2">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Default Price</mat-label>
+                    <mat-form-field appearance="outline" class="w-100">
+                      <input matInput placeholder="Enter Default Price" formControlName="dftPrc" />
+                    </mat-form-field>
+                  </div>
+                  <div class="col-sm-2">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Group1 Unit Price</mat-label>
+                    <mat-form-field appearance="outline" class="w-100">
+                      <input matInput placeholder="Group1 Unit Price" formControlName="grpPrcL1" />
+                    </mat-form-field>
+                  </div>
+                  
+                  <div class="col-sm-2">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Group2 Unit Price</mat-label>
+                    <mat-form-field appearance="outline" class="w-100">
+                      <input matInput placeholder="Enter Group2 Unit Price" formControlName="grpPrcL2" />
+                    </mat-form-field>
+                  </div>
+                  
+                  <div class="col-sm-2">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Group3 Unit Price</mat-label>
+                    <mat-form-field appearance="outline" class="w-100">
+                      <input matInput placeholder="Enter Group3 Unit Price" formControlName="grpPrcL3" />
+                    </mat-form-field>
+                  </div>
+                  
+                  <div class="col-sm-2">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Group4 Unit Price</mat-label>
+                    <mat-form-field appearance="outline" class="w-100">
+                      <input matInput placeholder="Enter Group4 Unit Price" formControlName="grpPrcL4" />
+                    </mat-form-field>
+                  </div>
+                  
+                  <div class="col-sm-2">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Group5 Unit Price</mat-label>
+                    <mat-form-field appearance="outline" class="w-100">
+                      <input matInput placeholder="Enter Group5 Unit Price" formControlName="grpPrcL5" />
+                    </mat-form-field>
+                  </div>
+                  
+                  <div class="col-sm-2">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Additional Info</mat-label>
+                    <mat-form-field appearance="outline" class="w-100">
+                      <input matInput placeholder="Enter Additional Info" formControlName="addInfo" />
+                    </mat-form-field>
+                  </div>
+                  
+                  <div class="col-sm-2">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Safety Quantity</mat-label>
+                    <mat-form-field appearance="outline" class="w-100">
+                      <input matInput placeholder="Enter Safety Quantity" formControlName="sftyQty" />
+                    </mat-form-field>
+                  </div>
+
+                  <div class="col-sm-2">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Quantity</mat-label>
+                    <mat-form-field appearance="outline" class="w-100">
+                      <input matInput placeholder="Enter  Quantity" formControlName="qty" />
+                    </mat-form-field>
+                  </div>
+                  
+                  
+                  <div class="col-sm-3">
+                    <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16">Insurance Appicable(Y/N)</mat-label>
+                    <mat-form-field appearance="outline" class="w-100">
+                    <mat-select  formControlName="isrcAplcbYn" >
+                        <mat-option value="">Select Option</mat-option>
+                        <mat-option *ngFor="let item of [{'name':'Yes','value':'Y'},{'name':'No','value':'N'}]" [value]="item.value">{{item.name}}</mat-option>
+    
+                      </mat-select>
+                      </mat-form-field>
+                  </div>
+                <div class="col-sm-3">
+                  <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16"
+                    >UseYn</mat-label
+                  >
+                  <mat-form-field appearance="outline" class="w-100">
+                    <mat-select  formControlName="useYn" >
+                      <mat-option value="">Select Option</mat-option>
+                      <mat-option *ngFor="let item of [{'name':'Used','value':'Y'},{'name':'UnUsed','value':'N'}]" [value]="item.value">{{item.name}}</mat-option>
+  
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+
+            
+            
+
+              </div>
+
+         
+              <div class="row justify-content-end">
+                <div class="col-sm-12">
+                  <button type="submit" [disabled]="itemForm.invalid" mat-flat-button color="primary">Add Item</button>
+                </div>
+              </div>
+            </form>
+          </mat-card-content>
+        </mat-card>
+      </div>
+</div>
+<ngx-loading [show]="loading" [config]="{ backdropBorderRadius: '3px',fullScreenBackdrop:true,primaryColour:'#720539'}"></ngx-loading>

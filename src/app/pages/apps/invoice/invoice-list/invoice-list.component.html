@@ -1,0 +1,168 @@
+<div class="row">
+  <div class="col-12 text-right">
+
+    <button mat-raised-button routerLink="/apps/addInvoice" color="primary" style="margin-right: 10px;">
+      <div class="d-flex align-items-center">
+        <span>Add Invoice</span>
+      </div>
+    </button>
+
+
+    <button mat-raised-button (click)="download()" color="accent">
+
+
+      <div class="d-flex align-items-center">
+        <span>Download Excel</span>
+      </div>
+    </button>
+
+
+
+
+  </div>
+
+</div>
+
+
+<form [formGroup]="searchForm">
+  <div class="row">
+    <div class="col-lg-4">
+      <mat-form-field appearance="outline" class="w-100 hide-hint">
+        <mat-label>Search Invoice</mat-label>
+
+        <input matInput formControlName="query" placeholder="Search Invoice"
+          (keyup)="filter($any($event.target).value)" />
+        <mat-icon matSuffix>
+          <i-tabler name="search" class="icon-20"></i-tabler>
+        </mat-icon>
+      </mat-form-field>
+    </div>
+
+
+    <div class="col-lg-3">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Enter a date range</mat-label>
+        <mat-date-range-input [rangePicker]="formpicker">
+          <input matStartDate formControlName="start" placeholder="Start date" />
+          <input matEndDate formControlName="end" placeholder="End date" />
+        </mat-date-range-input>
+        <mat-datepicker-toggle matIconSuffix [for]="formpicker"></mat-datepicker-toggle>
+        <mat-date-range-picker #formpicker></mat-date-range-picker>
+        @if(searchForm.controls.start.hasError('matStartDateInvalid')) {
+        <mat-error>Invalid start date</mat-error>
+        } @if(searchForm.controls.end.hasError('matEndDateInvalid')) {
+        <mat-error>Invalid end date</mat-error>
+        }
+      </mat-form-field>
+
+    </div>
+
+
+
+    <div class="col-sm-2">
+      <button mat-fab extended (click)="search()" color="primary"
+        aria-label="Example icon button with a delete icon">
+        <div class="d-flex align-items-center">
+          <i-tabler class="icon-20 m-r-4" name="search"></i-tabler><span> Search</span>
+        </div>
+      </button>
+    </div>
+
+
+  </div>
+</form>
+
+
+
+
+<mat-card class="cardWithShadow">
+
+  <div class="table-responsive">
+    <table mat-table [dataSource]="invoiceList" matSort class="no-wrap m-t-0 v-middle w-100">
+      <ng-container matColumnDef="sn">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="f-w-700 f-s-14">
+          S/No
+        </th>
+        <td mat-cell *matCellDef="let element;let i=index" class="f-s-14">
+          {{ i + 1}}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="kraNo">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="f-w-700 f-s-14">
+          Kra Invoice No
+        </th>
+        <td mat-cell *matCellDef="let element" class="f-s-12">
+          {{ element.sdcId}}/{{ element.invcNo}}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="bfNm">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="f-w-700 f-s-14">
+          Branch Name
+        </th>
+        <td mat-cell *matCellDef="let element" class="f-s-14">
+          {{ element.bfNm}}
+        </td>
+      </ng-container>
+
+
+
+      <ng-container matColumnDef="salesDt">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="f-w-700 f-s-14">
+          Invoice Date
+        </th>
+        <td mat-cell *matCellDef="let element" class="f-s-14">
+          {{ element.salesDt}}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="custNm">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="f-w-700 f-s-14">
+          Customer
+        </th>
+        <td mat-cell *matCellDef="let element" class="f-s-14">
+          {{ element.custNm }}
+        </td>
+      </ng-container>
+
+
+
+      <ng-container matColumnDef="totAmt">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="f-w-700 f-s-14">
+          Amount
+        </th>
+        <td mat-cell *matCellDef="let element" class="f-s-14">
+          {{ element.totTaxblAmt + element.totTaxAmt | number:'1.2-2'}}
+        </td>
+      </ng-container>
+
+
+      <ng-container matColumnDef="action">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header class="f-w-700 f-s-14">
+          Action
+        </th>
+        <td mat-cell *matCellDef="let element" class="f-s-14">
+          <a (click)="detail(element)"> <span style="font-weight:600;">View Details + </span></a>
+        </td>
+      </ng-container>
+
+
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+    <mat-paginator
+  [length]="totalItems"
+  [pageSize]="25"
+  [pageSizeOptions]="[25, 50, 100]"
+  showFirstLastButtons
+  (page)="onPageChange($event)"> </mat-paginator>
+  </div>
+</mat-card>
+
+
+<ngx-loading
+[show]="loading"
+[config]="{ backdropBorderRadius: '3px',fullScreenBackdrop:true}"
+></ngx-loading>

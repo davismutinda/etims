@@ -1,0 +1,57 @@
+<h2 class="f-w-500 m-b-10" mat-dialog-title><strong>{{action}} ROLE</strong></h2>
+
+<mat-dialog-content style="max-width: 600px">
+
+    <form [formGroup]="roleForm" (ngSubmit)="updateRole()">  
+        <div class="row">
+          <div class="col-sm-12">
+            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16"
+              >Name</mat-label
+            >
+            <mat-form-field appearance="outline" class="w-100">
+                <input matInput placeholder="Enter Name" formControlName="name" />
+              </mat-form-field> 
+          </div>
+          <div class="col-sm-12">
+            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16"
+              >Company</mat-label
+            >
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-select  formControlName="company" >
+                <mat-option value="">Select Company</mat-option>
+                <mat-option *ngFor="let company of companies" [value]="company?.id">{{company.name}}</mat-option>
+    
+              </mat-select>
+            </mat-form-field>
+          </div>
+         
+            
+    
+        </div>
+    
+        <div class="row">
+          <div class="col-sm-12">
+            <mat-label class="mat-subtitle-2 f-w-600 d-block m-b-16"
+              >Description
+            </mat-label>
+          </div>
+          <div class="col-sm-12">
+            <mat-form-field appearance="outline" class="w-100">
+              <textarea
+                rows="2"
+                matInput
+                formControlName="description" 
+                placeholder="Enter Description"
+              ></textarea>
+            </mat-form-field>
+          </div>
+          
+        </div>
+        <div class="row justify-content-end">
+          <div class="col-sm-12">
+            <button type="submit"  mat-flat-button color="primary">Update</button>
+          </div>
+        </div>
+      </form>
+
+</mat-dialog-content>

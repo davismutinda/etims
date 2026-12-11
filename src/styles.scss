@@ -1,0 +1,28 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+@font-face {
+    font-family: "regular";
+    src: url('assets/fonts/AvenirNextLTPro-Regular.ttf');
+  }
+  
+  @font-face {
+    font-family: "medium";
+    src: url('assets/fonts/AvenirNextLTPro-Demi.ttf');
+  }
+  
+  @font-face {
+    font-family: "bold";
+    src: url('assets/fonts/AvenirNextLTPro-Bold.ttf');
+  }
+  
+  *  {
+    font-family: "regular" !important;
+    font-weight: 400;
+  }
+
+  .material-icons {
+    font-family: 'Material Icons' !important;
+  }
+
+
